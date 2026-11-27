@@ -68,8 +68,8 @@ def on_callback(cq):
         return
     if data == "campaigns":
         ans(cq)
-        return view(chat, mid, "<b>🛒 " + ("Orders" if lang == "en" else "سفارش‌ها") + "</b>\n\n" +
-                    ("Start a new order or check the status of the ones you already have." if lang == "en" else "سفارش جدید ثبت کن یا وضعیت سفارش‌های قبلی را ببین."),
+        return view(chat, mid, "🛒 " + ("Orders" if lang == "en" else "سفارش‌ها") + "\n\n" +
+                    ("Start a new order or check the status of the ones you already have." if lang == "en" else "سفارش جدید ثبت کنید یا وضعیت سفارش‌های قبلی را ببینید."),
                     campaigns_kb(lang, uid))
     if data in ("earn", "earn_check"):
         if not TASKS_CHANNEL or not tasks_channel_url():

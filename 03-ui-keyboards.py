@@ -19,7 +19,7 @@ def main_kb(lang, uid=None):
             [B(tb(lang, "b_gift_ready" if ready else "b_gift"), "gift", "success" if ready else None), B(tb(lang, "b_top"), "top")],
             [B(tb(lang, "b_my"), "campaigns"), B(tb(lang, "b_acc"), "acc")]]
     if uid is not None and int(uid) in ADMINS:
-        rows.append([B("🛡 پنل مدیریت" if lang == "fa" else "🛡 Admin panel", "ad:home", "danger")])
+        rows.append([B("● پنل مدیریت" if lang == "fa" else "● Admin panel", "ad:home", "danger")])
     return rows
 
 

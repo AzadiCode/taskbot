@@ -56,7 +56,7 @@ ADMIN_PANEL_KEY = os.environ.get("ADMIN_PANEL_KEY", "")
 TG_API_ID = os.environ.get("TG_API_ID", "")          # helper account (userbot): from my.telegram.org
 TG_API_HASH = os.environ.get("TG_API_HASH", "")
 ADMIN_MONITOR_INTERVAL = int(os.environ.get("ADMIN_MONITOR_INTERVAL", "60"))
-VERSION = "v66-memberland"
+VERSION = "v67-memberland"
 
 # reward for the doer / cost per unit for the campaign owner / minimum wait (seconds)
 TYPES = {

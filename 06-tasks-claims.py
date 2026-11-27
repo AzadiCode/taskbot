@@ -43,10 +43,10 @@ def show_join_required(lang, chat, mid=None):
     """Prompt the user to join the task channel, then verify membership on demand."""
     url = tasks_channel_url()
     if lang == "fa":
-        msg = "<b>🔒 عضویت اجباری</b>\n\nبرای استفاده از بخش «کسب استارز رایگان»، ابتدا باید عضو کانال تاسک‌ها شوید. پس از عضویت روی «بررسی عضویت» بزنید."
-        join_label, check_label = "📢 عضویت در کانال تاسک‌ها", "✅ بررسی عضویت"
+        msg = "🔒 برای استفاده از بخش «کسب استارز»، ابتدا باید عضو کانال تسک‌ها شوید.\nپس از عضویت روی «✅ بررسی عضویت» بزنید."
+        join_label, check_label = "📢 عضویت در کانال تسک‌ها", "✅ بررسی عضویت"
     else:
-        msg = "<b>🔒 Required membership</b>\n\nTo use Earn Stars, please join the task channel first. After joining, tap “Check membership”."
+        msg = "🔒 To use Earn Stars, please join the task channel first.\nAfter joining, tap “Check membership”."
         join_label, check_label = "📢 Join task channel", "✅ Check membership"
     kb = []
     if url:

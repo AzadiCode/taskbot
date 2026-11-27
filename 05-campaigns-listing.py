@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """ویترین عمومی: ساخت متن/کیبورد پست کانال، publish/refresh، توقف ادمین‌خورده و پایش دوره‌ای دسترسی ربات.
-پست‌ها دوزبانه‌اند (فارسی، سپس انگلیسی در نقل‌قول جمع‌شونده) و دکمه‌هایشان callback_data ثابت دارند.
+پست‌ها دوزبانه‌اند (فارسی اول، انگلیسی در نقل‌قول جمع‌شونده) و دکمه‌هایشان فقط فارسی با callback_data ثابت است.
 Public showcase: listing text/keyboard, publish/refresh, admin-loss pause + periodic bot-access monitor."""
 
 import time
@@ -63,7 +63,7 @@ def campaign_listing_text(c):
     total = max(int(c.get("target") or 0), remaining, 1)
     done = total - remaining
     pct = round(100 * done / total)
-    progress = H(f"<code>{bar(done, total, 12)}</code> <b>{pct}%</b> · <code>{done}/{total}</code>")
+    progress = H(f"{done}/{total} ({pct}%)")
     reposted = bool(c.get("reposted"))
     tag = (lambda lg: H(" · ♻️ <i>" + tb(lg, "tag_repost") + "</i>")) if reposted else H("")
     state = (lambda lg: tb(lg, state_key) + (" ♻️" if reposted and state_key == "st_active" else ""))
@@ -87,7 +87,16 @@ def campaign_listing_keyboard(c):
     mission_url = link_of(c)
     if c.get("type") == "view" and bot_deep_link(c.get("_id")):         # view tasks: the press must be recorded by the bot
         mission_url = bot_deep_link(c["_id"])
-    rows = [U(bi_btn("b_target"), mission_url, "primary")]
+    # action-specific label so the button states what to do (JFJ style: «● ویو ● ری اکت»)
+    if c.get("type") == "join":
+        go_label = tb("fa", "b_join_channel")            # «📢 عضویت در کانال»
+    elif c.get("type") == "view":
+        go_label = tb("fa", "b_view")                     # «👁️ دیدن پست»
+    elif typ in TYPES:
+        go_label = tn("fa", typ)                          # e.g. «❤️‍🔥 واکنش» for react
+    else:
+        go_label = tb("fa", "b_target")
+    rows = [U(go_label, mission_url, "primary")]
     if bot_deep_link(c.get("_id")):
         rows.append(B(bi_btn("b_claim"), f"rp:{c['_id']}", "success"))
     return [rows] + ([order_row] if order_row else [])

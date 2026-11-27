@@ -1,9 +1,9 @@
-# taskbot / Memberland (v65)
+# taskbot / Memberland (v67)
 
 Memberland (ممبرلند) — bilingual (English / Persian) Telegram task-exchange bot.
 Users earn Stars by completing tasks (join / reaction / view), then spend Stars to grow their own channels.
 
-**Structure (v65):** the former single-file `taskbot.py` (~5,500 lines) is now a flat, numbered parts layout:
+**Structure (v65 layout, v67 JFJ-clean copy):** the former single-file `taskbot.py` (~5,500 lines) is now a flat, numbered parts layout:
 `01-core-* → 02-text-* → 03-ui-* → 04-users-* → 05-campaigns-* → 06-tasks-* → 07-order-flow → 08-growth-* → 09-admin-* → 10-handlers-* → 11-miniapp-* → 12-panel → 13/14 init & userbot bridge`.
 `app.py` loads every part through the `PARTS` table (files start with a digit, so they are aliased as `bot_*`).
 `taskbot.py` is a thin shim, so the existing deploy command still works.
@@ -33,4 +33,4 @@ Optional env (economy, growth, admin panel, helper account): see `README_FA.txt`
 | `11-web-miniapp.html` | the Mini App (served at `/miniapp`) |
 | `userbot.py` | read-only reaction-counter helper account (unchanged) |
 
-Behavior, database schema, `callback_data` values, Flask routes and env names are frozen — v65 changed structure and copy only.
+Behavior, database schema, `callback_data` values, Flask routes and env names are frozen — v65 changed structure and copy; v67 cleaned the copy/UI to the JFJ reference style (no progress bars, one emoji per line, Persian-only channel-post buttons, Persian-first posts).

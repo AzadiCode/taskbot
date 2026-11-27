@@ -51,8 +51,10 @@ def tb(lang, key, **kw):
 
 
 def bi_btn(key):
-    """Public (channel) button label: Persian first, then English."""
-    return f"{tb('fa', key)} · {tb('en', key)}"
+    """Public (channel) button label: Persian only.
+    پست کانال فارسی‌زبان است؛ برچسب دوزبانه («فارسی · انگلیسی») مفهوم دکمه را خراب می‌کرد.
+    کاربر انگلیسی‌زبان دستورالعمل را در بلوک انگلیسیِ همان پست می‌خواند."""
+    return tb("fa", key)
 
 
 def tn(lang, typ):
@@ -82,8 +84,8 @@ def short(s, n=30):
 
 
 # Shown to every new user, before a language is chosen: Persian first, then English.
-LANG_PICK = (RLM + "<b>🌐 زبان را انتخاب کنید</b>\n" + RLM + "<i>یکی از دکمه‌های زیر را بزنید؛ هر وقت خواستید از «حساب کاربری» عوضش کنید.</i>\n\n"
-             "<b>🌐 Choose your language</b>\n<i>Tap a button below — you can change it anytime from Account.</i>")
+LANG_PICK = (RLM + "🌐 زبان را انتخاب کنید:\n" + RLM + "یکی از دکمه‌های زیر را بزنید؛ هر وقت خواستید از «حساب کاربری» عوضش کنید.\n\n"
+             "🌐 Choose your language:\nTap a button below — you can change it anytime from Account.")
 
 
 
