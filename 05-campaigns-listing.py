@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """ویترین عمومی: ساخت متن/کیبورد پست کانال، publish/refresh، توقف ادمین‌خورده و پایش دوره‌ای دسترسی ربات.
-پست‌ها دوزبانه‌اند (انگلیسی، سپس فارسی) و دکمه‌هایشان callback_data ثابت دارند.
+پست‌ها دوزبانه‌اند (فارسی، سپس انگلیسی در نقل‌قول جمع‌شونده) و دکمه‌هایشان callback_data ثابت دارند.
 Public showcase: listing text/keyboard, publish/refresh, admin-loss pause + periodic bot-access monitor."""
 
 import time
@@ -44,7 +44,7 @@ def campaign_state_key(c):
 
 
 def campaign_listing_text(c):
-    """Public post: bilingual — English card first, Persian translation in a collapsed (expandable) quote."""
+    """Public post: bilingual — Persian card first, English translation in a collapsed (expandable) quote."""
     typ = c.get("type")
     remaining = max(0, int(c.get("remaining", 0)))
     if typ == "react" and c.get("mode") == "count":
@@ -72,8 +72,8 @@ def campaign_listing_text(c):
 
     def block(key, lang):
         return str(t(lang, key, type=ty(lang), instruction=t(lang, ins, window=fmt_win(lang, c.get("window_min", 5))), **common))
-    # English first (project rule for public posts); the Persian translation sits inside a collapsed quote
-    return block("listing", "en") + "\n<blockquote expandable>🌐" + block("listing_q", "fa") + "</blockquote>"
+    # Persian first (channel audience is Persian); the English translation sits inside a collapsed quote
+    return block("listing", "fa") + "\n<blockquote expandable>🌐 " + block("listing_q", "en") + "</blockquote>"
 
 
 def campaign_listing_keyboard(c):

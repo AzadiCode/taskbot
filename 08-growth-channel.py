@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """پست‌های کانال: post_to_channel، گزارش روزانه، اعلام ساعت طلایی و یادآورهای هوشمند.
-پست‌های عمومی دوزبانه‌اند: انگلیسی، سپس فارسی؛ ساعت ارسال از env.
+پست‌های عمومی دوزبانه‌اند: فارسی، سپس انگلیسی؛ ساعت ارسال از env.
 Channel posts: shared poster, daily report, golden-hour announce, smart reminders."""
 
 from pymongo.errors import DuplicateKeyError
@@ -48,7 +48,7 @@ def daily_report():
           f"📣 Live orders: <code>{live}</code></blockquote>\nOpen tasks are waiting in this channel 👆")
     fa = _rtl(f"<b>📊 امروز در {BRAND_FA}</b>\n<blockquote>✅ تسک‌های انجام‌شده: <code>{tasks}</code>\n👥 اعضای جدید: <code>{new}</code>\n"
               f"📣 سفارش‌های فعال: <code>{live}</code></blockquote>\nتسک‌های باز در همین کانال منتظر شما هستند 👆")
-    post_to_channel(en + "\n────────\n" + fa)
+    post_to_channel(fa + "\n────────\n" + en)
 
 
 def golden_announce():
@@ -59,7 +59,7 @@ def golden_announce():
     fa = _rtl(f"⚡ <b>ساعت طلایی شروع شد!</b>\nپاداش تمام تسک‌ها تا ساعت {GOLDEN_WINDOW[1]}:00 (UTC) <b>{GOLDEN_MULT} برابر</b> است. "
               "همین حالا تسک‌های باز را انجام دهید 👇")
     username = _me.get("username")
-    post_to_channel(en + "\n────────\n" + fa, [[U(bi_btn("b_open_bot"), f"https://t.me/{username}", "primary")]] if username else None)
+    post_to_channel(fa + "\n────────\n" + en, [[U(bi_btn("b_open_bot"), f"https://t.me/{username}", "primary")]] if username else None)
 
 
 # ───────────────────────── smart reminders ─────────────────────────
