@@ -37,9 +37,9 @@ S.update({
     "b_share": ("Share link", "اشتراک‌گذاری لینک"),
     "b_done": ("I have completed it", "انجامش دادم"),
     "b_back_target": ("Back to destination", "بازگشت به مقصد"),
-    "b_target": ("◆ Mission", "◆ ماموریت"),
-    "b_claim": ("✦ Claim", "✦ پاداش"),
-    "b_order": ("✚ Place order", "✚ ثبت سفارش"),
+    "b_target": ("◆ Mission", "ماموریت"),
+    "b_claim": ("✦ Claim", "پاداش"),
+    "b_order": ("✚ Place order", "ثبت سفارش"),
     "b_confirm": (
         "✓ Confirm · {cost} Stars",
         "✓ تأیید · {cost} استارز"),
