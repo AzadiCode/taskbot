@@ -6,23 +6,23 @@
 S.update({
     # ───────── Create-campaign flow ─────────
     "new": (
-        "<b>📈 New order</b> · step 1/3\n"
+        "<b>◆ New order</b> · step 1/3\n"
         "What do you want to get?\n"
         "<i>Price per unit is on each button.</i>",
-        "<b>📈 سفارش جدید</b> · مرحله 1 از 3\n"
-        "چه چیزی می‌خواهید؟\n"
-        "<i>قیمت هر واحد روی دکمه‌ها نوشته شده.</i>"),
+        "<b>◆ سفارش جدید</b> · مرحله ۱ از ۳\n"
+        "چی می‌خوای؟\n"
+        "<i>قیمت هر عدد روی دکمه‌ها نوشته شده.</i>"),
     "admin_step": (
         "<b>Step 1 · Add the bot as admin</b>\n\n"
-        "1️⃣ Tap the button below and choose your channel or group.\n"
-        "2️⃣ Confirm the admin permissions.\n"
-        "3️⃣ Come back here and tap <b>Done</b>.\n"
-        "<blockquote>⚠️ Keep the bot as admin until your order is fully completed. If you remove it earlier, the order pauses.</blockquote>",
+        "1. Tap the button below and choose your channel or group.\n"
+        "2. Confirm the admin permissions.\n"
+        "3. Come back here and tap <b>Done</b>.\n"
+        "<blockquote>Keep the bot as admin until your order is fully completed. If you remove it earlier, the order pauses.</blockquote>",
         "<b>مرحله ۱ · ادمین کردن ربات</b>\n\n"
-        "1️⃣ دکمه‌ی زیر را بزنید و کانال یا گروه خود را انتخاب کنید.\n"
-        "2️⃣ دسترسی‌های ادمین را تأیید کنید.\n"
-        "3️⃣ به همین‌جا برگردید و روی <b>انجام شد</b> بزنید.\n"
-        "<blockquote>⚠️ تا پایان کامل سفارش، ربات را ادمین نگه دارید. اگر زودتر حذفش کنید، سفارش متوقف می‌شود.</blockquote>"),
+        "1. دکمه‌ی زیر را بزنید و کانال یا گروه خود را انتخاب کنید.\n"
+        "2. دسترسی‌های ادمین را تأیید کنید.\n"
+        "3. به همین‌جا برگردید و روی <b>انجام شد</b> بزنید.\n"
+        "<blockquote>تا پایان کامل سفارش، ربات را ادمین نگه دارید. اگر زودتر حذفش کنید، سفارش متوقف می‌شود.</blockquote>"),
     "ask_desc_skipped": ("Description skipped ✓", "توضیحی ثبت نشد ✓"),
     "ask_desc": (
         "<b>Short description</b> <i>(optional)</i>\n\nWrite up to 2 short lines about your channel or task. It is shown together with your task.\n"
@@ -30,68 +30,68 @@ S.update({
         "<b>توضیح کوتاه</b> <i>(اختیاری)</i>\n\nحداکثر دو خط کوتاه درباره‌ی کانال یا تسکتان بنویسید؛ همراه تسک نمایش داده می‌شود.\n"
         "<i>حداکثر ۱۰۰ کاراکتر، بدون لینک.</i>"),
     "prompt_join": (
-        "<b>📈 Get members</b> · step 2/3\n"
+        "<b>◆ Get members</b> · step 2/3\n"
         "\n"
-        "1️⃣ Add the bot as admin (buttons below)\n"
-        "2️⃣ Send your channel or group, e.g. <code>@mychannel</code>\n"
+        "1. Add the bot as admin (buttons below)\n"
+        "2. Send your channel or group, e.g. <code>@mychannel</code>\n"
         "\n"
         "<i>Public only · Stars are charged after you confirm.</i>\n"
-        "<blockquote>⚠️ Keep the bot as admin until the order ends.</blockquote>",
-        "<b>📈 دریافت عضو</b> · مرحله 2 از 3\n"
+        "<blockquote>Keep the bot as admin until the order ends.</blockquote>",
+        "<b>◆ دریافت عضو</b> · مرحله 2 از 3\n"
         "\n"
-        "1️⃣ ربات را ادمین کنید (دکمه‌های زیر)\n"
-        "2️⃣ آیدی یا لینک را بفرستید؛ مثل <code>@mychannel</code>\n"
+        "1. ربات را ادمین کنید (دکمه‌های زیر)\n"
+        "2. آیدی یا لینک را بفرستید؛ مثل <code>@mychannel</code>\n"
         "\n"
         "<i>فقط عمومی · استارز بعد از تأیید نهایی کم می‌شود.</i>\n"
-        "<blockquote>⚠️ تا پایان سفارش، ربات را ادمین نگه دارید.</blockquote>"),
+        "<blockquote>تا پایان سفارش، ربات را ادمین نگه دارید.</blockquote>"),
     "prompt_react": (
-        "<b>📈 Get reactions</b> · step 2/3\n"
+        "<b>◆ Get reactions</b> · step 2/3\n"
         "\n"
-        "1️⃣ Add the bot as admin (buttons below)\n"
-        "2️⃣ Send the post link, e.g. <code>https://t.me/channel/123</code> (or forward the post)\n"
+        "1. Add the bot as admin (buttons below)\n"
+        "2. Send the post link, e.g. <code>https://t.me/channel/123</code> (or forward the post)\n"
         "\n"
         "<i>For groups send the message link · Stars are charged after you confirm.</i>\n"
-        "<blockquote>⚠️ Keep the bot as admin until the order ends.</blockquote>",
-        "<b>📈 دریافت ریکشن</b> · مرحله 2 از 3\n"
+        "<blockquote>Keep the bot as admin until the order ends.</blockquote>",
+        "<b>◆ دریافت ریکشن</b> · مرحله 2 از 3\n"
         "\n"
-        "1️⃣ ربات را ادمین کنید (دکمه‌های زیر)\n"
-        "2️⃣ لینک پست را بفرستید؛ مثل <code>https://t.me/channel/123</code> (یا پست را فوروارد کنید)\n"
+        "1. ربات را ادمین کنید (دکمه‌های زیر)\n"
+        "2. لینک پست را بفرستید؛ مثل <code>https://t.me/channel/123</code> (یا پست را فوروارد کنید)\n"
         "\n"
         "<i>برای گروه، لینک پیام را بفرستید · استارز بعد از تأیید نهایی کم می‌شود.</i>\n"
-        "<blockquote>⚠️ تا پایان سفارش، ربات را ادمین نگه دارید.</blockquote>"),
+        "<blockquote>تا پایان سفارش، ربات را ادمین نگه دارید.</blockquote>"),
     "prompt_post": (
-        "<b>📈 Get views</b> · step 2/3\n"
+        "<b>◆ Get views</b> · step 2/3\n"
         "\n"
         "Send the post link, e.g. <code>https://t.me/channel/123</code>\n"
         "<i>Stars are charged after you confirm.</i>",
-        "<b>📈 دریافت ویو</b> · مرحله 2 از 3\n"
+        "<b>◆ دریافت بازدید</b> · مرحله 2 از 3\n"
         "\n"
         "لینک پست را بفرستید؛ مثل <code>https://t.me/channel/123</code>\n"
         "<i>استارز بعد از تأیید نهایی کم می‌شود.</i>"),
     "err_link_join": (
-        "<b>❌ Invalid link</b>\n"
+        "<b>Invalid link</b>\n"
         "Send it like <code>@username</code> or <code>t.me/username</code>.",
-        "<b>❌ لینک نامعتبر است</b>\n"
+        "<b>لینک نامعتبر است</b>\n"
         "مثل <code>@username</code> یا <code>t.me/username</code> بفرستید."),
     "err_link_post": (
-        "<b>❌ Invalid link</b>\n"
+        "<b>Invalid link</b>\n"
         "Format: <code>https://t.me/username/123</code>",
-        "<b>❌ لینک نامعتبر است</b>\n"
+        "<b>لینک نامعتبر است</b>\n"
         "قالب درست: <code>https://t.me/username/123</code>"),
     "err_not_found": (
-        "<b>❌ Not found</b>\n"
+        "<b>Not found</b>\n"
         "The channel or group must be public and have a username.",
-        "<b>❌ پیدا نشد</b>\n"
+        "<b>پیدا نشد</b>\n"
         "کانال یا گروه باید عمومی و دارای آیدی باشد."),
     "err_not_admin": (
-        "<b>❌ Bot is not an admin</b>\n"
+        "<b>Bot is not an admin</b>\n"
         "Add @{bot} as admin of <b>{title}</b>, then send the link again.",
-        "<b>❌ ربات ادمین نیست</b>\n"
+        "<b>ربات ادمین نیست</b>\n"
         "ابتدا @{bot} را در «{title}» ادمین کنید، سپس لینک را دوباره بفرستید."),
     "err_count_admin": (
-        "<b>❌ Bot is not an admin</b>\n"
+        "<b>Bot is not an admin</b>\n"
         "Channel reactions are verified by the bot, so it must be an admin of <b>{title}</b>. Add it, then send the post link again.",
-        "<b>❌ ربات ادمین نیست</b>\n"
+        "<b>ربات ادمین نیست</b>\n"
         "برای بررسی ریکشن کانال، ربات باید در «{title}» ادمین باشد. ادمینش کنید و لینک پست را دوباره بفرستید."),
     "err_react_dest": ("<b>Unsupported destination</b>\nReaction tasks require a channel where the bot is an administrator, "
                        "or a group where the bot is an administrator.",
@@ -111,10 +111,10 @@ S.update({
                           "لینک پست را ارسال کنید. در گروه‌های خصوصی ممکن است تلگرام شناسه‌ی پیام اصلی را پنهان کند."),
 
     "baseline_wait": (
-        "<b>⏳ Preparing monitoring</b>\n"
+        "<b>Preparing monitoring</b>\n"
         "\n"
         "Add or remove a reaction on that post (or ask an admin to). Telegram sends the count within a few minutes, and you'll move on automatically.",
-        "<b>⏳ آماده‌سازی پایش</b>\n"
+        "<b>در حال آماده‌سازی پایش</b>\n"
         "\n"
         "روی همان پست یک ریکشن بزنید یا بردارید (یا از ادمین بخواهید). تلگرام ظرف چند دقیقه شمارش را می‌فرستد و خودکار به مرحله‌ی بعد می‌روید."),
     "baseline_pending": ("The count update has not arrived yet. Add or remove a reaction on the same post and wait a moment.",
@@ -124,53 +124,53 @@ S.update({
     "baseline_restart": ("<b>Fresh count required</b>\nPlace the reaction order again from the menu.",
                          "<b>شمارش تازه لازم است</b>\nثبت سفارش واکنش را دوباره از منو آغاز کنید."),
     "window_ready": (
-        "<b>✅ Monitoring ready</b>\n"
-        "<blockquote>📊 Current reactions: <code>{total}</code></blockquote>\n"
+        "<b>✓ Monitoring ready</b>\n"
+        "<blockquote>Current reactions: <code>{total}</code></blockquote>\n"
         "Choose the time limit for each task:",
-        "<b>✅ پایش آماده است</b>\n"
-        "<blockquote>📊 ریکشن‌های فعلی: <code>{total}</code></blockquote>\n"
+        "<b>✓ پایش آماده‌ست</b>\n"
+        "<blockquote>ریکشن‌های فعلی: <code>{total}</code></blockquote>\n"
         "مهلت انجام هر تسک را انتخاب کنید:"),
     "window_received": (
-        "<b>✅ Count received</b>\n"
-        "<blockquote>📊 Reactions: <code>{total}</code></blockquote>\n"
+        "<b>✓ Count received</b>\n"
+        "<blockquote>Reactions: <code>{total}</code></blockquote>\n"
         "Choose the time limit for each task:",
-        "<b>✅ شمارش دریافت شد</b>\n"
-        "<blockquote>📊 ریکشن‌ها: <code>{total}</code></blockquote>\n"
+        "<b>✓ شمارش دریافت شد</b>\n"
+        "<blockquote>ریکشن‌ها: <code>{total}</code></blockquote>\n"
         "مهلت انجام هر تسک را انتخاب کنید:"),
     "window_hint": ("Choose the time limit using the buttons: 2 or 5 minutes.",
                     "مهلت را با دکمه‌ها انتخاب کنید: 2 یا 5 دقیقه."),
     "qty_prompt": (
-        "<b>📦 Quantity</b> · step 3/3\n"
+        "<b>◆ Quantity</b> · step 3/3\n"
         "Tap a button or send a number (1 to {max}).\n"
-        "<blockquote>💰 Balance: <code>{points}</code> · per unit: <code>{cost}</code> Stars</blockquote>",
-        "<b>📦 تعداد</b> · مرحله 3 از 3\n"
+        "<blockquote>Balance: <code>{points}</code> · per unit: <code>{cost}</code> Stars</blockquote>",
+        "<b>◆ تعداد</b> · مرحله ۳ از ۳\n"
         "دکمه‌ای بزنید یا عدد بفرستید (1 تا {max}).\n"
-        "<blockquote>💰 موجودی: <code>{points}</code> · هر واحد: <code>{cost}</code> استارز</blockquote>"),
+        "<blockquote>موجودی: <code>{points}</code> · هر واحد: <code>{cost}</code> استارز</blockquote>"),
     "qty_insufficient": (
-        "<b>💰 Not enough Stars</b>\n"
+        "<b>✦ Not enough Stars</b>\n"
         "Balance: <code>{points}</code> · per unit: <code>{cost}</code> Stars\n"
         "Earn Stars with tasks or by inviting friends.",
-        "<b>💰 موجودی کافی نیست</b>\n"
+        "<b>✦ موجودی کافی نیست</b>\n"
         "موجودی: <code>{points}</code> · هر واحد: <code>{cost}</code> استارز\n"
-        "با تسک یا دعوت دوستان استارز بگیرید."),
+        "با انجام تسک یا دعوت دوستانت استارز جمع کن."),
     "qty_nan": ("Please send a number only.", "لطفاً فقط یک عدد ارسال کنید."),
     "qty_range": ("The number must be between 1 and {max}.", "عدد باید بین 1 تا {max} باشد."),
     "summary": (
-        "<b>🧾 Confirm order</b>\n"
+        "<b>✦ Confirm order</b>\n"
         "<blockquote>{type} · {title}\n"
-        "📦 Quantity: <code>{qty}</code>\n"
-        "💰 Cost: <code>{total}</code> Stars\n"
-        "🔍 Check: {how}</blockquote>{admin_note}",
-        "<b>🧾 تأیید سفارش</b>\n"
+        "Quantity: <code>{qty}</code>\n"
+        "Cost: <code>{total}</code> Stars\n"
+        "Verification: {how}</blockquote>{admin_note}",
+        "<b>✦ تأیید سفارش</b>\n"
         "<blockquote>{type} · {title}\n"
-        "📦 تعداد: <code>{qty}</code>\n"
-        "💰 هزینه: <code>{total}</code> استارز\n"
-        "🔍 روش تأیید: {how}</blockquote>{admin_note}"),
+        "تعداد: <code>{qty}</code>\n"
+        "هزینه: <code>{total}</code> استارز\n"
+        "روش تأیید: {how}</blockquote>{admin_note}"),
     "summary_admin": (
         "\n"
-        "<i>⚠️ Keep the bot as admin until the order ends, or it pauses.</i>",
+        "<i>Keep the bot as admin until the order ends, or it pauses.</i>",
         "\n"
-        "<i>⚠️ تا پایان سفارش ربات را ادمین نگه دارید، وگرنه سفارش متوقف می‌شود.</i>"),
+        "<i>تا پایان سفارش ربات را ادمین نگه دارید، وگرنه سفارش متوقف می‌شود.</i>"),
     "how_join": (
         "Automatic, re-checked at the end of the review period",
         "خودکار، با بازبینی در پایان دوره"),
@@ -184,12 +184,12 @@ S.update({
         "Channel count · {window} limit",
         "شمارشی کانال · مهلت {window}"),
     "published": (
-        "<b>✅ Order placed</b>\n"
+        "<b>✓ Order placed</b>\n"
         "Your task is live in the showcase and rewards are paid automatically.\n"
         "Track it under <b>My orders</b>.",
-        "<b>✅ سفارش ثبت شد</b>\n"
-        "تسک شما در ویترین منتشر شد و پاداش‌ها خودکار پرداخت می‌شود.\n"
-        "پیشرفت را از «سفارش‌های من» ببینید."),
+        "<b>✓ سفارش ثبت شد</b>\n"
+        "تسکت توی ویترین منتشر شد و پاداش‌ها خودکار پرداخت می‌شه.\n"
+        "پیشرفتش رو از «سفارش‌های من» ببین."),
     "publish_failed": (
         "<b>Order not placed — cost refunded</b>\n\nThe bot administrator must set <code>TASKS_CHANNEL</code>, "
         "add the bot to the showcase channel as an administrator and allow it to post and edit messages.\n\n"
@@ -200,16 +200,16 @@ S.update({
 
     # ───────── My campaigns ─────────
     "my": (
-        "<b>📋 My orders</b>\n"
+        "<b>❖ My orders</b>\n"
         "\n"
         "{rows}",
-        "<b>📋 سفارش‌های من</b>\n"
+        "<b>❖ سفارش‌های من</b>\n"
         "\n"
         "{rows}"),
     "my_empty": (
-        "<b>📋 My orders</b>\n"
+        "<b>❖ My orders</b>\n"
         "You have no orders yet.",
-        "<b>📋 سفارش‌های من</b>\n"
+        "<b>❖ سفارش‌های من</b>\n"
         "هنوز سفارشی ندارید."),
     "my_row": ("<b>{n}.</b> {type} — {title}\n{bar} <code>{done}/{target}</code> · {state}{pending}",
                "<b>{n}.</b> {type} — {title}\n{bar} <code>{done}/{target}</code> · {state}{pending}"),
@@ -237,8 +237,8 @@ S.update({
     "rw_age_none": ("no update yet", "هنوز به‌روزرسانی نرسیده"),
     "rw_delay": ("about {d} s", "حدود {d} ثانیه"),
     "hub": (
-        "<b>📈 Grow your channel</b>\n"
+        "<b>◆ Grow your channel or group</b>\n"
         "Place a new order or check your orders.",
-        "<b>📈 رشد کانال</b>\n"
-        "سفارش جدید ثبت کنید یا وضعیت سفارش‌ها را ببینید."),
+        "<b>◆ رشد کانال و گروه</b>\n"
+        "عضو، ریکشن یا بازدید بخر، یا وضعیت سفارش‌هات رو ببین."),
 })

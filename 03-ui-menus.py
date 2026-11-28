@@ -4,23 +4,29 @@
 # (بخشی از taskbot؛ کدش در namespace مشترک taskbot.py اجرا می‌شود — راهنما: PROJECT_GUIDE.md)
 
 # ═════════════════════════════ UI builders ═════════════════════════════
+def gift_ready(uid):
+    """True when this user has not collected today's daily gift yet."""
+    if uid is None:
+        return False
+    return (db.users.find_one({"_id": int(uid)}, {"daily_last": 1}) or {}).get("daily_last") != day()
+
+
 def main_kb(lang, uid=None):
-    # Earn Stars uses a callback so membership is checked at click time. Layout: app / earn+grow / gift+top / account.
-    ready = True
-    if uid is not None:
-        ready = (db.users.find_one({"_id": int(uid)}, {"daily_last": 1}) or {}).get("daily_last") != day()
+    # Layout: mini app / earn + grow / leaderboard + account / (admin). A dot on Account = daily gift is ready.
+    acc_key = "b_acc_dot" if gift_ready(uid) else "b_acc"
     rows = [[W(tb(lang, "b_app"), miniapp_url(), "primary")],
             [B(tb(lang, "b_earn"), "earn", "success"), B(tb(lang, "b_my"), "campaigns", "primary")],
-            [B(tb(lang, "b_gift_ready" if ready else "b_gift"), "gift", "success" if ready else None), B(tb(lang, "b_top"), "top")],
-            [B(tb(lang, "b_acc"), "acc")]]
+            [B(tb(lang, "b_top"), "top"), B(tb(lang, acc_key), "acc")]]
     if uid is not None and int(uid) in ADMINS:
-        rows.append([B("🛡 پنل مدیریت" if lang == "fa" else "🛡 Admin panel", "ad:home", "danger")])
+        rows.append([B("✦ پنل مدیریت" if lang == "fa" else "✦ Admin panel", "ad:home", "danger")])
     return rows
 
 
 def account_kb(lang, uid=None):
     off = bool((db.users.find_one({"_id": int(uid)}, {"remind_off": 1}) or {}).get("remind_off")) if uid is not None else False
-    return [[B(tb(lang, "b_ref"), "ref", "success"), B(tb(lang, "b_ach"), "ach")],
+    ready = gift_ready(uid)
+    return [[B(tb(lang, "b_gift_ready" if ready else "b_gift"), "gift", "success" if ready else None)],
+            [B(tb(lang, "b_ref"), "ref", "primary"), B(tb(lang, "b_ach"), "ach")],
             [B(tb(lang, "b_rm_off" if off else "b_rm_on"), "rm")],
             [B(tb(lang, "b_help"), "help"), B(tb(lang, "b_lang"), "lang")],
             [B(tb(lang, "b_menu"), "home")]]
@@ -135,7 +141,8 @@ def acc_text(u):
     base = t(lang, "account", points=u.get("points", 0), hold=hold, earned=u.get("earned", 0),
              refs=u.get("ref_count", 0), ref_active=u.get("ref_active_count", 0), active=active,
              max_active=MAX_ACTIVE, strikes=u.get("strikes", 0), strike_limit=STRIKE_LIMIT)
-    return H(str(base) + "\n" + growth_acc_extra(u, lang))
+    gift = t(lang, "g_acc_gift") if u.get("daily_last") != day() else H("")
+    return H(str(base) + "\n" + str(gift) + growth_acc_extra(u, lang))
 
 
 def acc_kb(lang, uid=None):

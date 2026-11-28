@@ -13,11 +13,11 @@ def gift_reward(streak, u):
 def gift_calendar(streak):
     n = len(DAILY_REWARDS)
     pos = ((int(streak) - 1) % n) + 1 if int(streak) > 0 else 0
-    return "".join("✅" if i <= pos else ("🎁" if i == n else "⬜") for i in range(1, n + 1))
+    return " ".join("●" if i <= pos else ("★" if i == n else "○") for i in range(1, n + 1))
 
 
 def gift_kb(lang):
-    return [[B(tb(lang, "b_wheel"), "wheel"), B(tb(lang, "b_top"), "top")], [B(tb(lang, "b_menu"), "home")]]
+    return [[B(tb(lang, "b_wheel"), "wheel")], [B(tb(lang, "b_back"), "acc")]]
 
 
 def gift_wait_screen(u, lang):
@@ -38,7 +38,7 @@ def gift_claim(uid, lang):
         kb = []
         if tasks_channel_url():
             kb.append([U(tb(lang, "b_join_channel"), tasks_channel_url(), "primary")])
-        kb += [[B(tb(lang, "b_check"), "gift", "success")], [B(tb(lang, "b_menu"), "home")]]
+        kb += [[B(tb(lang, "b_check"), "gift", "success")], [B(tb(lang, "b_back"), "acc")]]
         return t(lang, "g_gift_join"), kb, None
     old = db.users.find_one_and_update({"_id": uid, "daily_last": {"$ne": today}}, {"$set": {"daily_last": today}})
     if not old:                                               # lost a race with a double tap
@@ -54,4 +54,4 @@ def gift_claim(uid, lang):
     nxt, _ = gift_reward(streak + 1, old)
     bonus = t(lang, "g_milestone", n=milestone) if milestone else H("")
     return (t(lang, "g_gift_ok", reward=amount, bonus=bonus, streak=streak, cal=gift_calendar(streak), next=nxt),
-            gift_kb(lang), "🎁 +%d" % (amount + milestone))
+            gift_kb(lang), "✦ +%d" % (amount + milestone))

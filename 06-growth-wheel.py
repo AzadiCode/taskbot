@@ -18,7 +18,7 @@ def wheel_screen(uid, lang):
         kb.append([B(tb(lang, "b_spin"), "spin", "success")])
     elif st == "locked":
         kb.append([B(tb(lang, "b_earn"), "earn", "primary")])
-    kb.append([B(tb(lang, "b_gift"), "gift"), B(tb(lang, "b_menu"), "home")])
+    kb.append([B(tb(lang, "b_back"), "acc")])
     return t(lang, "g_wheel_" + st, top=top), kb
 
 
@@ -29,9 +29,9 @@ def wheel_spin(cq, uid, lang, chat, mid):
         return view(chat, mid, text, kb)
     ans(cq)
     prize = random.choices([p for p, _ in WHEEL], weights=[w for _, w in WHEEL])[0]
-    for reel in ("🎲 ▫️ ▫️ ▫️", "🎲 🍀 ▫️ ▫️", "🎲 🍀 💫 ▫️"):
+    for reel in ("◇ ◇ ◇ ◇", "◆ ◇ ◇ ◇", "◆ ◆ ◇ ◇", "◆ ◆ ◆ ◇"):
         view(chat, mid, t(lang, "g_wheel_spin", reel=reel), [])
         time.sleep(0.5)
     add_points(uid, prize, "wheel", day())
-    kb = [[B(tb(lang, "b_earn"), "earn", "primary"), B(tb(lang, "b_gift"), "gift")], [B(tb(lang, "b_menu"), "home")]]
-    return view(chat, mid, t(lang, "g_wheel_win", reel="🎲 🍀 💫 ⭐", prize=prize), kb)
+    kb = [[B(tb(lang, "b_earn"), "earn", "primary")], [B(tb(lang, "b_back"), "acc")]]
+    return view(chat, mid, t(lang, "g_wheel_win", reel="◆ ◆ ◆ ★", prize=prize), kb)
